@@ -47,10 +47,29 @@ export const getTradeLogs = async () => {
 
 
 export const logoutUser = async (username) => {
-  const res = await fetch("http://127.0.0.1:8000/logout", {
+  const res = await fetch(`${BASE_URL}/logout`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username, password: "" })
   });
   return res.json();
 };
+
+
+// export const loginUser = async (username, password) => {
+//   const res = await fetch(`${BASE_URL}/login`, {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ username, password }),
+//   });
+//   return res.json();
+// };
+
+// export const logoutUser = async (username) => {
+//   const res = await fetch(`${BASE_URL}/logout`, {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ username })
+//   });
+//   return res.json();
+// };
